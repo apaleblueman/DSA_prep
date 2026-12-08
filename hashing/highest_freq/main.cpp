@@ -1,30 +1,24 @@
-#include<iostream>
-#include<unordered_map>
+#include <iostream>
+#include <unordered_map>
+#include <vector>
 using namespace std;
-
 int main(){
-	int size;
-	cout<<"enter your array size:";
-	cin>>size;
-	int arr[size];
-	int max_element , max=0;
-	
-	unordered_map <int , int> hash_arr;
-	for(int i=0;i<size;i++){
-		cout<<"Enter element:";
-		cin>>arr[i];
-		hash_arr[arr[i]]++;
-		cout<<"elemnt hashed!:"<<endl;
+	vector<int> arr = {1,1,2,3,4,4,5,6,6};
+	unordered_map<int,int> hashmap;
+	int max_value = 0;
+	int max_key = 0;
+	for(int i:arr){
+		int value = hashmap[i]+=1;
+		if((value>max_value) || (value == max_value && i < max_key)){
+			max_value = value;
+			max_key = i;
+		}
 	}
-	for(auto i=hash_arr.begin();i!=hash_arr.end();i++){
-		if(i->second>max){
-			max = i->second;
-			max_element = i->first;
-		}	
+	for(const auto& [key,value]:hashmap){
+		cout<<key<<":"<<value<<endl;
 	}
-	
-	cout<<max_element<<" is maximum occuring number with "<<max<<" appearances"<<endl;
+	cout<<"______"<<endl;
+	cout<<max_key<<":"<<max_value<<endl;
 	
 	return 0;
 }
-
